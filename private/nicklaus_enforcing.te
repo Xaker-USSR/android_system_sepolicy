@@ -1,0 +1,10 @@
+# nicklaus: system-domain permissions required for SELinux Enforcing boot.
+# These are AOSP types only, so they belong in plat private policy (vendor
+# policy rules for system domains are masked by reqd_policy_mask).
+
+# zygote reads /proc/cmdline and the camera-disable vendor property at startup.
+allow zygote proc_cmdline:file r_file_perms;
+allow zygote exported_camera_prop:file r_file_perms;
+
+# audioserver walks /sys/class/switch (headset/accessory detection).
+allow audioserver sysfs_switch:dir search;
